@@ -21,6 +21,12 @@ services:
     ports:
       - 1080:1080
       - 1025:1025
+  adminer:
+    container_name: adminer-5.4.1-bsn
+    image: adminer:5.4.1
+    restart: always
+    ports:
+      - "1081:8080"
 networks:
   spring-demo:
     driver: bridge

@@ -19,7 +19,7 @@ import static com.codekeys.booknetwork.handler.BussinessErrorCodes.*;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(value = {LockedException.class })
+    @ExceptionHandler(value = {LockedException.class})
     public ResponseEntity<ExceptionResponse> handleException(LockedException exception) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(
@@ -31,7 +31,7 @@ public class GlobalExceptionHandler {
                 );
     }
 
-    @ExceptionHandler(value = {DisabledException.class })
+    @ExceptionHandler(value = {DisabledException.class})
     public ResponseEntity<ExceptionResponse> handleException(DisabledException exception) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(
@@ -43,7 +43,7 @@ public class GlobalExceptionHandler {
                 );
     }
 
-    @ExceptionHandler(value = {BadCredentialsException.class })
+    @ExceptionHandler(value = {BadCredentialsException.class})
     public ResponseEntity<ExceptionResponse> handleException(BadCredentialsException exception) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(
@@ -55,7 +55,7 @@ public class GlobalExceptionHandler {
                 );
     }
 
-    @ExceptionHandler(value = {MessagingException.class })
+    @ExceptionHandler(value = {MessagingException.class})
     public ResponseEntity<ExceptionResponse> handleException(MessagingException exception) {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(
@@ -65,7 +65,7 @@ public class GlobalExceptionHandler {
                 );
     }
 
-    @ExceptionHandler(value = {MethodArgumentNotValidException.class })
+    @ExceptionHandler(value = {MethodArgumentNotValidException.class})
     public ResponseEntity<ExceptionResponse> handleException(MethodArgumentNotValidException exception) {
         Set<String> errors = new HashSet<>();
         exception.getBindingResult().getAllErrors().forEach((error) -> {
@@ -80,7 +80,7 @@ public class GlobalExceptionHandler {
                 );
     }
 
-    @ExceptionHandler(value = {Exception.class })
+    @ExceptionHandler(value = {Exception.class})
     public ResponseEntity<ExceptionResponse> handleException(Exception exception) {
         exception.printStackTrace();
         return ResponseEntity

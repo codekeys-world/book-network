@@ -1,0 +1,40 @@
+<div class="container-fluid card login-container">
+  <h3 class="text-center">Create account</h3>
+  <hr>
+  <div class="alert alert-danger" role="alert" *ngIf="errorMsg.length">
+    <p *ngFor="let msg of errorMsg">{{msg}}</p>
+  </div>
+  <div class="mb-3">
+    <label for="firstname" class="form-label">Firstname</label>
+    <input type="text" name="firstname" id="firstname" class="form-control" [(ngModel)]="registerRequest.firstName" placeholder="Mama Bino">
+  </div>
+
+  <div class="mb-3">
+    <label for="lastname" class="form-label">Lastname</label>
+    <input type="text" name="lastname" id="lastname" class="form-control" [(ngModel)]="registerRequest.lastName" placeholder="DAOU">
+  </div>
+
+  <div class="mb-3">
+    <label for="email" class="form-label">Email address</label>
+    <input type="email" name="email" id="email" class="form-control" [(ngModel)]="registerRequest.email" placeholder="name@example.com">
+  </div>
+
+  <div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <input type="password" name="password" id="password" class="form-control" [(ngModel)]="registerRequest.password" placeholder="password">
+  </div>
+
+  <div class="d-flex justify-content-between mb-3">
+    <button type="submit" class="btn btn-primary" (click)="register()">
+      <em class="">&nbsp;Sign in</em>
+    </button>
+
+    <div>
+      Already have an account ? &nbsp;
+      <button type="submit" class="btn btn-link" (click)="login()">
+        &nbsp;Login
+      </button>
+    </div>
+
+  </div>
+</div>

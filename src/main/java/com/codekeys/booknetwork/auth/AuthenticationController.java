@@ -8,10 +8,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@RestController
-@RequestMapping("auth")
-@RequiredArgsConstructor
 @Tag(name = "Authentication")
+@RestController
+@RequestMapping("/auth")
+@RequiredArgsConstructor
 public class AuthenticationController {
     private final AuthenticationService service;
 
